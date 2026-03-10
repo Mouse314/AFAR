@@ -1,0 +1,110 @@
+:root {
+	color-scheme: dark;
+	--bg: #0b1220;
+	--bg-soft: #111a2d;
+	--panel: #16213a;
+	--text: #e8f0ff;
+	--muted: #9db0d0;
+	--accent: #69c3ff;
+	--accent-2: #9b8bff;
+	--border: #253456;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	background: radial-gradient(circle at 20% 10%, #121d35, var(--bg) 45%);
+	color: var(--text);
+}
+
+.app {
+	min-height: 100%;
+	display: grid;
+	grid-template-columns: minmax(270px, 360px) 1fr;
+	gap: 18px;
+	padding: 18px;
+}
+
+.panel {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 25%), var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	padding: 18px;
+}
+
+h1 {
+	margin: 0;
+	font-size: 1.24rem;
+}
+
+.subtitle {
+	margin: 8px 0 14px;
+	color: var(--muted);
+	line-height: 1.35;
+}
+
+.controls {
+	display: grid;
+	gap: 14px;
+}
+
+label {
+	display: grid;
+	gap: 7px;
+	color: var(--text);
+	font-size: 0.95rem;
+}
+
+label span {
+	color: var(--muted);
+}
+
+label b {
+	color: var(--accent);
+}
+
+input[type='range'] {
+	width: 100%;
+	accent-color: var(--accent-2);
+}
+
+.scene-wrap {
+	position: relative;
+	border-radius: 14px;
+	border: 1px solid var(--border);
+	overflow: hidden;
+	min-height: 72vh;
+	background: linear-gradient(180deg, #070d19, #0b1220);
+}
+
+#scene {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.overlay-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+@media (max-width: 920px) {
+	.app {
+		grid-template-columns: 1fr;
+	}
+
+	.scene-wrap {
+		min-height: 62vh;
+	}
+}
